@@ -2,78 +2,47 @@
 
 # Mohamed Rafik Mellouk
 
-**Full-Stack Developer · Open Source Contributor**
+**Full-stack developer · Open-source contributor**
 
-I build web applications, work across the TypeScript ecosystem, and contribute to software used by developer communities.
+Building software, solving engineering problems, and exploring the TypeScript ecosystem.
 
-[Portfolio](https://mohamed-portfolio-b2d.pages.dev) · [LinkedIn](https://www.linkedin.com/in/mohamed-mellouk-a9114233a) · [GitHub](https://github.com/Mllkmoha)
+🇩🇿 Algeria
 
-**Algeria 🇩🇿**
+[portfolio](https://mohamed-portfolio-b2d.pages.dev) · [github](https://github.com/Mllkmoha) · [linkedin](https://www.linkedin.com/in/mohamed-mellouk-a9114233a)
 
 </div>
 
 ---
 
-## About
+### Currently
 
-I'm a self-taught developer focused on software engineering, full-stack development, and open-source collaboration.
+Building **[QuoteFlow](https://github.com/Mllkmoha/quoteflow)** — a solar operations platform for lead management, follow-ups, and sales workflows.
 
-My work involves building end-to-end web applications, investigating technical issues, writing regression tests, and improving developer documentation.
+Exploring TypeScript compiler internals, developer tooling, and application architecture.
 
-I value readable code, maintainable architecture, reliable behavior, and understanding the problems behind the code I write.
+### Open source
 
-## Featured Project
+Contributing to projects across the TypeScript and JavaScript ecosystem.
 
-### [QuoteFlow](https://github.com/Mllkmoha/quoteflow)
+- [Angular Anything](https://github.com/erkamyaman/angular-anything) — documentation contribution
+- [SCIP TypeScript](https://github.com/sourcegraph/scip-typescript) — working-directory handling
+- [MCID](https://github.com/MicroClub-USTHB/MCID) — authentication and application improvements
+- [Vercel](https://github.com/vercel/vercel) — CLI input validation
 
-**Solar Operations & Lead Management Platform**
+### Stack
 
-An evolving SaaS application designed to streamline residential solar inquiries, lead management, follow-ups, and sales workflows.
+**Frontend** · React, Next.js, TypeScript, JavaScript, Tailwind CSS
 
-- Lead qualification and customer activity tracking.
-- Follow-up management and workflow visibility.
-- Analytics for sales operations.
-- PostgreSQL-backed application architecture.
+**Backend** · Node.js, Express, REST APIs
 
-`Next.js` `React` `TypeScript` `Prisma` `PostgreSQL` `Tailwind CSS`
+**Data** · PostgreSQL, Prisma, MongoDB
 
-## Open Source
-
-I contribute to open-source projects through bug investigations, code changes, regression testing, and documentation.
-
-**Selected contributions and collaborative work**
-
-- [Angular Anything — PR #32](https://github.com/erkamyaman/angular-anything/pull/32) · Merged documentation contribution.
-- [TypeScript ESLint — PR #13288](https://github.com/typescript-eslint/typescript-eslint/pull/13288) · Edge-case investigation and regression testing.
-- [SCIP TypeScript — PR #558](https://github.com/sourcegraph/scip-typescript/pull/558) · Working-directory handling.
-- [MicroClub MCID — PR #297](https://github.com/MicroClub-USTHB/MCID/pull/297) · [PR #305](https://github.com/MicroClub-USTHB/MCID/pull/305).
-- [Vercel — PR #17884](https://github.com/vercel/vercel/pull/17884) · DNS numeric input validation.
-
-## Technical Skills
-
-| Area | Technologies |
-|---|---|
-| Frontend | React, Next.js, TypeScript, JavaScript, Tailwind CSS |
-| Backend | Node.js, Express.js, REST APIs |
-| Databases & ORM | PostgreSQL, MongoDB, Prisma |
-| Testing & Quality | Vitest, regression testing, ESLint |
-| DevOps & Tools | Git, GitHub Actions, Docker, Linux |
-
-## Currently Exploring
-
-- Software architecture and application design.
-- TypeScript compiler internals and developer tooling.
-- Workflow automation and AI-assisted development.
-- Testing strategies and software reliability.
-
-## Languages
-
-Arabic · English · French
+**Tools** · Git, GitHub Actions, Docker, Vitest, Linux
 
 ---
 
 <div align="center">
 
-**Build with purpose. Understand the details. Improve through collaboration.**
+*Curious by nature. Building through code. Learning in public.*
 
 </div>
