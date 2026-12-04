@@ -1,9 +1,9 @@
-# Mohamed Mellouk · Full-stack developer from Algeria 🇩🇿
+Mohamed Mellouk · Developer from Algeria 🇩🇿
 
-Self-taught developer working with TypeScript, React, Next.js and Node.js.
+Building things for the web with TypeScript, React and Node.js.
 
-Currently building QuoteFlow ☀️
+Currently working on QuoteFlow ☀️
 
-Contributing to Angular Anything, typescript-eslint, SCIP TypeScript, MCID and Vercel.
+Open-source contributions to Vercel AI SDK, TypeScript, Angular Anything, typescript-eslint and SCIP TypeScript.
 
-[portfolio](https://mohamed-portfolio-b2d.pages.dev) · [projects](https://github.com/Mllkmoha?tab=repositories) · [linkedin](https://www.linkedin.com/in/mohamed-mellouk-a9114233a) · [github](https://github.com/Mllkmoha)
+portfolio · linkedin
