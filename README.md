@@ -1,5 +1,5 @@
 
-<h1 align="center">Hey, I'm Mohamed Rafik 👋</h1>
+<h1 align="center">Hey, I'm Rafik 👋</h1>
 
 <h3 align="center">Full-Stack Developer | Open Source Contributor</h3>
 
