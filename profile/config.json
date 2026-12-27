@@ -5,18 +5,38 @@
   "location": "Algeria",
   "intro": "Building practical web applications, improving developer workflows, and contributing to open-source projects.",
   "about": [
-    { "message": "Building QuoteFlow, a solar operations and lead-management platform.", "tag": "PRODUCT" },
     {
-      "message": "Developing CabasProfit OS for import, inventory, costing and sales workflows.", "tag": "BUILDING"
+      "message": "Building QuoteFlow, a solar operations and lead-management platform.",
+      "tag": "PRODUCT"
     },
     {
-      "message": "Contributing fixes, tests and documentation to TypeScript open-source projects.", "tag": "OPEN SOURCE"
+      "message": "Developing CabasProfit OS for import, inventory, costing and sales workflows.",
+      "tag": "BUILDING"
     },
-    { "message": "Working across frontend, backend, databases, Linux and deployment.", "tag": "FOCUS" }
+    {
+      "message": "Contributing fixes, tests and documentation to TypeScript open-source projects.",
+      "tag": "OPEN SOURCE"
+    },
+    {
+      "message": "Working across frontend, backend, databases, Linux and deployment.",
+      "tag": "FOCUS"
+    }
   ],
   "stack": [
-    "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Tailwind CSS",
-    "PostgreSQl", "Prisma", "Supabase", "Docker", "Linux", "Git", "GitHub", "n8n"
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Tailwind CSS",
+    "PostgreSQl",
+    "Prisma",
+    "Supabase",
+    "Docker",
+    "Linux",
+    "Git",
+    "GitHub",
+    "n8n"
   ],
   "projects": [
     {
@@ -24,42 +44,66 @@
       "repo": "Mllkmoha/quoteflow",
       "url": "https://github.com/Mllkmoha/quoteflow",
       "description": "Solar operations and lead management platform with customer workflows, follow-ups and pipeline visibility.",
-      "tags": ["Next.js", "TypeScript", "Prisma"]
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Prisma"
+      ]
     },
     {
       "name": "Developer Portfolio",
       "repo": "Mllkmoha/mohamed-portfolio",
       "url": "https://github.com/Mllkmoha/mohamed-portfolio",
       "description": "Multilingual developer portfolio built with Next.js, TypeScript, Tailwind CSS and Arabic RTLsupport.",
-      "tags": ["Next.js", "TypeScript", "i18n"]
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "i18n"
+      ]
     },
     {
       "name": "MCID",
       "repo": "MicroClub-USTHB/MCID",
       "url": "https://github.com/MicroClub-USTHB/MCID",
       "description": "Contributed CLI pagination tests to Micro Club's identity platform monorepo.",
-      "tags": ["NestJS", "Next.js", "Turborepo"]
+      "tags": [
+        "NestJS",
+        "Next.js",
+        "Turborepo"
+      ]
     },
     {
       "name": "Open Mercato",
       "repo": "open-mercato/open-mercato",
       "url": "https://github.com/open-mercato/open-mercato",
       "description": "Contributing fixes and tests to an open-source business application framework.",
-      "tags": ["TypeScript", "Next.js", "Open Source"]
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Open Source"
+      ]
     },
     {
       "name": "Angular Anything",
       "repo": "erkamyaman/angular-anything",
       "url": "https://github.com/erkamyaman/angular-anything",
       "description": "Added first-time contributor documentation and setup guidance.",
-      "tags": ["Angular", "Documentation", "Open Source"]
+      "tags": [
+        "Angular",
+        "Documentation",
+        "Open Source"
+      ]
     },
     {
       "name": "Unslop Anything",
       "repo": "erkamyaman/unslop-anything",
       "url": "https://github.com/erkamyaman/unslop-anything",
       "description": "Improved JavaScript gradient-text detection with regression coverage.",
-      "tags": ["JavaScript", "Testing", "Open Source"]
+      "tags": [
+        "JavaScript",
+        "Testing",
+        "Open Source"
+      ]
     }
   ],
   "links": [
