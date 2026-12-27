@@ -15,7 +15,7 @@ if (!token) {
 
 const languages = "languages(first: 10, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name } } }";
 const query =
-  "query($login: String!, $from: DateTime!, $to: DateTime!) {" +
+  "query($login: String!, $from: DateTime!, $to: DateTime!, $prQuery: String!) {" +
   " user(login: $login) {" +
   "  createdAt avatarUrl(size: 512)" +
   "  followers { totalCount } pullRequests { totalCount } issues { totalCount }" +
@@ -30,6 +30,9 @@ const query =
   "   }" +
   "  }" +
   " }" +
+  " search(query: $prQuery, type: ISSUE, first: 8) {" +
+  "  issueCount nodes { ... on PullRequest { title number url state createdAt updatedAt mergedAt repository { nameWithOwner } } }" +
+  }" +
   "}";
 
 const now = new Date();
@@ -48,7 +51,8 @@ const response = await fetch("https://api.github.com/graphql", {
     variables: {
       login: config.username,
       from: from.toISOString(),
-      to: now.toISOString()
+      to: now.toISOString(),
+      prQuery: `author:${config.username} is:pr sort:updated-desc`
     }
   })
 });
@@ -63,6 +67,18 @@ if (!body.data?.user) {
 
 const user = body.data.user;
 const contributions = user.contributionsCollection;
+const recentPullRequests = (body.data.search?.nodes ?? [])
+  .filter((item) => item?.repository?.nameWithOwner)
+  .map((item) => ({
+    title: item.title,
+    number: item.number,
+    url: item.url,
+    state: item.state,
+    createdAt: item.createdAt,
+    updatedAt: item.updatedAt,
+    mergedAt: item.mergedAt,
+    repository: item.repository.nameWithOwner
+  }));
 const repos = new Map();
 
 for (const repo of user.repositories.nodes) {
@@ -113,6 +129,8 @@ const data = {
   },
   languages: languageBytes,
   languageRepositoryCount: repos.size,
+  recentPullRequests,
+  totalPullRequests: body.data.search?.issueCount ?? user.pullRequests.totalCount,
   calendar: {
     total: contributions.contributionCalendar.totalContributions,
     days: contributions.contributionCalendar.weeks.flatMap((week) =>

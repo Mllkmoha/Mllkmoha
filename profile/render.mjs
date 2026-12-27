@@ -24,14 +24,18 @@ const FONTS = {
 
 const THEMES = {
   light: {
-    card: "#F4F8FF", border: "#D9E5F7", text: "#15243D", muted: "#647895", tile: "#EAF1FD",
+    card: "#F4F8FF", surfaceTop: "#FFFFFF", surfaceBottom: "#EDF4FF",
+    border: "#D9E5F7", text: "#15243D", muted: "#647895", tile: "#EAF1FD",
+    glow: "#6FA7FF",
     sq: ["#EAF1FD", "#C9DBFA", "#93B7F5", "#4D86E8", "#2457B7"], accent: "#3978E5",
     hi: "#245FCB", sweep: "#FFFFFF",
     face: ["#102A57", "#173B78", "#2457A8", "#3475D0", "#4D86E8", "#82ADEF", "#BCD2F8"],
     langs: ["#2457B7", "#3978E5", "#6C9CEB", "#93B7F5", "#647895", "#C2D4F0"]
   },
   dark: {
-    card: "#091426", border: "#203653", text: "#EAF2FF", muted: "#91A7C5", tile: "#11243E",
+    card: "#091426", surfaceTop: "#10213A", surfaceBottom: "#071122",
+    border: "#203653", text: "#EAF2FF", muted: "#91A7C5", tile: "#11243E",
+    glow: "#3978E5",
     sq: ["#11243E", "#173A69", "#2457A8", "#3978E5", "#82B6FF"], accent: "#4D8DFF",
     hi: "#8FC0FF", sweep: "#E8F2FF",
     face: ["#0C1F42", "#123366", "#19458D", "#2457B7", "#3978E5", "#6FA7F6", "#A8CBFF"],
@@ -152,9 +156,13 @@ async function svgCard({ width, height, theme, title, body, anim, defs = "" }) {
     ".m{fill:" + theme.muted + "}.a{fill:" + theme.hi + "}.b{font-weight:700}" +
     ".p{transform-box:fill-box;transform-origin:center}" + anim.css() +
     "@media(prefers-reduced-motion:reduce){*{animation:none!important}}" +
-    "</style>" + defs +
+    "</style>" +
+    '<defs><linearGradient id="surfaceGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + theme.surfaceTop + '"/><stop offset="1" stop-color="' + theme.surfaceBottom + '"/></linearGradient>' +
+    '<radialGradient id="ambientGlow" cx="100%" cy="0%" r="88%"><stop offset="0" stop-color="' + theme.glow + '" stop-opacity=".19"/><stop offset=".58" stop-color="' + theme.glow + '" stop-opacity=".035"/><stop offset="1" stop-color="' + theme.glow + '" stop-opacity="0"/></radialGradient></defs>' +
+    defs +
     '<rect x=".5" y=".5" width="' + (width - 1) + '" height="' + (height - 1) +
-    '" rx="12" fill="' + theme.card + '" stroke="' + theme.border + '"/>' +
+    '" rx="16" fill="url(#surfaceGradient)" stroke="' + theme.border + '"/>' +
+    '<rect x="1" y="1" width="' + (width - 2) + '" height="' + (height - 2) + '" rx="15" fill="url(#ambientGlow)"/>' +
     body + "</svg>"
   );
 }
@@ -253,12 +261,12 @@ async function facePixels() {
 async function animatedPortrait(pixels) {
   const width = 360;
   const height = 164;
-  const frameCount = 24;
+  const frameCount = 36;
   const frames = [];
   const colors = THEMES.dark;
-  const faceStartX = 39;
+  const faceStartX = 34;
   const faceStartY = 30;
-  const pixelSize = 2.5;
+  const pixelSize = 2.7;
 
   for (let frame = 0; frame < frameCount; frame++) {
     const phase = (Math.PI * 2 * frame) / frameCount;
@@ -320,7 +328,7 @@ async function animatedPortrait(pixels) {
 
   const gifPath = new URL("portrait.gif", DIR);
   const output = await sharp(frames, { join: { animated: true } })
-    .gif({ loop: 0, delay: 90, effort: 7, colours: 128, dither: 0.25, keepDuplicateFrames: true })
+    .gif({ loop: 0, delay: 70, effort: 7, colours: 128, dither: 0.25, keepDuplicateFrames: true })
     .toFile(fileURLToPath(gifPath));
 
   if (output.pages !== frameCount || output.width !== width || output.pageHeight !== height) {
@@ -451,12 +459,12 @@ async function about(theme) {
         ? 'fill="' + theme.card + '" stroke="' + theme.accent + '" stroke-width="2.5"'
         : 'fill="' + theme.accent + '"') +
       ' class="' + anim.cls("pop", start, end) + '"/>';
-    const head = index === 0 ? '<tspan fill="' + theme.hi + '">(HEAD -&gt; main)</tspan> ' : "";
+    const tag = String(item.tag ?? "LOG").toUpperCase();
     body += '<g class="' + anim.cls("slide", start + 0.1, end) + '">' +
-      '<text x="72" y="' + (y + 5) + '" font-size="14"><tspan class="m">' +
-      hash7(item.message) + "</tspan> " + head + esc(item.message) + "</text>" +
+      '<text x="72" y="' + (y + 5) + '" font-size="11" class="a b">' + esc(tag) + "</text>" +
+      '<text x="176" y="' + (y + 5) + '" font-size="13">' + esc(item.message) + "</text>" +
       '<text x="1248" y="' + (y + 5) +
-      '" font-size="12" text-anchor="end" class="m">' + esc(item.date) + "</text></g>";
+      '" font-size="11" text-anchor="end" class="m">' + esc(item.date) + "</text></g>";
   });
   return { width: 1280, height, body, anim };
 }
@@ -490,15 +498,16 @@ async function stats(theme) {
   const items = [
     ["commits", values.commits],
     ["PRs", values.pullRequests],
-    ["issues", values.issues],
     ["stars", values.stars],
-    ["repos", values.repositories]
+    ["repos", values.repositories],
+    ["followers", values.followers],
+    ["contribs", values.contributions]
   ];
-  let body = heading(theme, 32, 44, "stats", "gh api user");
-  const colWidth = (630 - 64) / 5;
+  let body = heading(theme, 32, 44, "stats", "github --public activity");
+  const colWidth = (630 - 48) / 6;
   const baseline = 312;
-  const barWidth = 60;
-  const barHeight = 16;
+  const barWidth = 42;
+  const barHeight = 13;
 
   items.forEach(([label, value], column) => {
     const blocks = Math.max(1, Math.min(11, Math.round(Math.log10(Number(value) + 1) * 3.2)));
@@ -689,6 +698,43 @@ async function streak(theme) {
   };
 }
 
+async function openSource(theme) {
+  const anim = new Anim(12);
+  const items = (data.recentPullRequests ?? []).slice(0, 6);
+  const openCount = items.filter((item) => item.state === "OPEN").length;
+  const mergedCount = items.filter((item) => Boolean(item.mergedAt)).length;
+  const closedCount = items.filter((item) => item.state === "CLOSED" && !item.mergedAt).length;
+  let body = heading(theme, 32, 44, "open source", "gh pr list --author " + config.username);
+  body += txt(1248, 44, fmt(data.totalPullRequests ?? data.stats.pullRequests) + " total pull requests", 12, "muted", 400, 'text-anchor="end"');
+  body += rect(28, 58, 1224, 38, 8, theme.tile, theme.border);
+  body += txt(48, 82, "RECENT ACTIVITY", 10, "muted", 700, 'letter-spacing=".9"');
+  body += txt(268, 82, openCount + " open", 11, "accent", 700);
+  body += txt(392, 82, mergedCount + " merged", 11, "text", 700);
+  body += txt(548, 82, closedCount + " closed", 11, "muted", 700);
+
+  if (items.length === 0) {
+    body += txt(48, 142, "No public pull requests were returned by GitHub search.", 14, "muted");
+  } else {
+    items.forEach((item, index) => {
+      const y = 130 + index * 38;
+      const status = item.mergedAt ? "MERGED" : item.state === "OPEN" ? "OPEN" : "CLOSED";
+      const date = item.updatedAt
+        ? new Date(item.updatedAt).toLocaleDateString("en", { month: "short", year: "numeric" }).toUpperCase()
+        : "";
+      const title = wrap("#" + item.number + "  " + item.title, 76)[0];
+      const repo = item.repository.length > 34 ? item.repository.slice(0, 31) + "..." : item.repository;
+      body += '<g class="' + anim.cls("slide", 0.35 + index * 0.32, 10.8) + '">';
+      body += '<circle cx="44" cy="' + (y - 4) + '" r="3.5" fill="' + (status === "MERGED" ? theme.hi : theme.accent) + '"/>';
+      body += txt(60, y, title, 12, "text", 400);
+      body += txt(890, y, repo, 11, "muted", 400);
+      body += txt(1155, y, status, 10, status === "MERGED" ? "accent" : "text", 700);
+      body += txt(1244, y, date, 10, "muted", 400, 'text-anchor="end"');
+      body += "</g>";
+    });
+  }
+  return { width: 1280, height: 130 + Math.max(1, items.length) * 38, body, anim, label: "Recent open-source pull requests by " + config.username };
+}
+
 async function projectsHeading(theme) {
   const anim = new Anim(12);
   const owners = new Set(config.projects.map((project) => project.repo.split("/")[0]));
@@ -704,6 +750,7 @@ async function projectsHeading(theme) {
 async function project(theme, project, index) {
   const anim = new Anim(12);
   const random = rng(project.repo);
+  const live = data.projectDetails?.[project.repo] ?? {};
   let body = "";
   for (let i = 0; i < 7; i++) {
     const x = 630 - 32 - (7 - i) * 15;
@@ -714,27 +761,37 @@ async function project(theme, project, index) {
   body += '<g class="' + anim.cls("rise", 0.4, 10.6) + '">' +
     txt(32, 54, project.name, 22, "text", 700) +
     txt(32, 78, project.repo, 12, "muted") + "</g>";
-  wrap(project.description, 72).slice(0, 4).forEach((line, lineIndex) => {
-    body += txt(32, 112 + lineIndex * 20, line, 13, "text", 400);
+  wrap(project.description, 72).slice(0, 3).forEach((line, lineIndex) => {
+    body += txt(32, 112 + lineIndex * 19, line, 12, "text", 400);
   });
 
+  const metricsY = 194;
+  const metricParts = [
+    ["★", fmt(live.stars ?? 0) + " stars"],
+    ["⑂", fmt(live.forks ?? 0) + " forks"],
+    ["●", project.language]
+  ];
   let x = 32;
-  const y = 204;
-  body += '<g class="' + anim.cls("fade", 1.2, 10.6) + '">' +
-    '<rect x="' + x + '" y="' + (y - 11) + '" width="12" height="12" rx="3" fill="' +
-    theme.accent + '"/>' + txt(x + 20, y, project.language, 13) + "</g>";
-  x += 20 + project.language.length * 7.8 + 18;
+  metricParts.forEach(([symbol, label], metricIndex) => {
+    body += '<g class="' + anim.cls("fade", 1.2 + metricIndex * 0.15, 10.6) + '">' +
+      txt(x, metricsY, symbol, 12, "accent", 700) +
+      txt(x + 18, metricsY, label, 11, "muted", 400) +
+      "</g>";
+    x += 18 + label.length * 7.1 + 28;
+  });
 
   project.tags.forEach((tag, tagIndex) => {
-    const width = tag.length * 7.2 + 20;
-    body += '<g class="' + anim.cls("pop", 1.4 + tagIndex * 0.12, 10.6) + '">' +
-      rect(x, y - 17, width, 24, 5, theme.tile, theme.border) +
-      txt(x + width / 2, y - 1, tag, 12, "muted", 400, 'text-anchor="middle"') +
+    const width = tag.length * 7.2 + 18;
+    body += '<g class="' + anim.cls("pop", 1.5 + tagIndex * 0.12, 10.6) + '">' +
+      rect(x, metricsY - 16, width, 22, 5, theme.tile, theme.border) +
+      txt(x + width / 2, metricsY - 1, tag, 10, "muted", 400, 'text-anchor="middle"') +
       "</g>";
-    x += width + 8;
+    x += width + 7;
   });
-
-  return { width: 630, height: 236, body, anim, label: project.name + ": " + project.description };
+  if (x > 600) {
+    // Keep the project metadata compact if a repository has many technology tags.
+  }
+  return { width: 630, height: 224, body, anim, label: project.name + ": " + project.description };
 }
 
 async function link(theme, item) {
@@ -808,6 +865,7 @@ await renderPair("stack", "Technology stack", stack);
 await renderPair("stats", "GitHub statistics", stats);
 await renderPair("languages", "Programming language distribution", languages);
 await renderPair("streak", "Contribution activity", streak);
+await renderPair("opensource", "Recent open-source pull requests", openSource);
 await renderPair("projects", "Selected projects", projectsHeading);
 for (let index = 0; index < config.projects.length; index++) {
   const projectConfig = config.projects[index];
@@ -847,6 +905,7 @@ const readme = [
   picture("stack", "Technology stack", "100%"),
   picture("stats", "GitHub statistics", "49%") + " " + picture("languages", "Languages", "49%"),
   picture("streak", "Contribution activity", "100%"),
+  picture("opensource", "Recent open-source pull requests", "100%"),
   picture("projects", "Selected projects", "100%"),
   ...rows(config.projects.map((projectConfig, index) =>
     linked(projectConfig.url, picture("project-" + (index + 1),
@@ -865,5 +924,5 @@ const readme = [
 ].join("\n");
 
 await writeFile(new URL("README.md", ROOT), readme);
-console.log("Rendered " + (8 + config.projects.length + config.links.length) +
+console.log("Rendered " + (9 + config.projects.length + config.links.length) +
   " light/dark card pairs and README.md.");

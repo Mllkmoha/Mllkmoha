@@ -14,32 +14,39 @@
   },
   "about": [
     {
-      "message": "building QuoteFlow: solar operations and lead-management SaaS",
-      "date": "now"
+      "tag": "BUILD",
+      "message": "Building QuoteFlow — solar operations and lead-management SaaS",
+      "date": "CURRENT"
     },
     {
-      "message": "building CabasProfit OS: import, inventory, landed-cost and sales workflows",
-      "date": "now"
+      "tag": "BUILD",
+      "message": "Building CabasProfit OS — import, inventory and landed-cost workflows",
+      "date": "CURRENT"
     },
     {
-      "message": "Open Mercato: four open improvements across CI security, customer groups and UI",
-      "date": "Dec 2026"
+      "tag": "OPEN PR",
+      "message": "Open Mercato — security, customer groups and DataTable improvements",
+      "date": "DEC 2026"
     },
     {
-      "message": "MCID: CLI project pagination tests merged",
-      "date": "Nov 2026"
+      "tag": "MERGED",
+      "message": "MCID — CLI pagination test coverage",
+      "date": "NOV 2026"
     },
     {
-      "message": "Angular Anything: first-time contributor guide merged",
-      "date": "Dec 2026"
+      "tag": "MERGED",
+      "message": "Angular Anything — first-time contributor guide",
+      "date": "DEC 2026"
     },
     {
-      "message": "Unslop Anything: JavaScript gradient detection fix merged",
-      "date": "Dec 2026"
+      "tag": "MERGED",
+      "message": "Unslop Anything — JavaScript gradient-text detection",
+      "date": "DEC 2026"
     },
     {
-      "message": "full-stack web development with TypeScript, React, Next.js and Node.js",
-      "date": "ongoing"
+      "tag": "FOCUS",
+      "message": "TypeScript · React · Next.js · Node.js · PostgreSQL",
+      "date": "ONGOING"
     }
   ],
   "stack": [
