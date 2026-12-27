@@ -721,7 +721,9 @@ async function openSource(theme) {
       const date = item.updatedAt
         ? new Date(item.updatedAt).toLocaleDateString("en", { month: "short", year: "numeric" }).toUpperCase()
         : "";
-      const title = wrap("#" + item.number + "  " + item.title, 76)[0];
+      const fullTitle = "#" + item.number + "  " + item.title;
+      const firstLine = wrap(fullTitle, 96)[0];
+      const title = firstLine.length < fullTitle.length ? firstLine.slice(0, 95) + "…" : firstLine;
       const repo = item.repository.length > 34 ? item.repository.slice(0, 31) + "..." : item.repository;
       body += '<g class="' + anim.cls("slide", 0.35 + index * 0.32, 10.8) + '">';
       body += '<circle cx="44" cy="' + (y - 4) + '" r="3.5" fill="' + (status === "MERGED" ? theme.hi : theme.accent) + '"/>';
@@ -761,6 +763,10 @@ async function project(theme, project, index) {
   body += '<g class="' + anim.cls("rise", 0.4, 10.6) + '">' +
     txt(32, 54, project.name, 22, "text", 700) +
     txt(32, 78, project.repo, 12, "muted") + "</g>";
+  if (live.pushedAt) {
+    const pushed = new Date(live.pushedAt).toLocaleDateString("en", { month: "short", year: "numeric" }).toUpperCase();
+    body += txt(598, 78, "LAST PUSH  " + pushed, 9, "muted", 400, 'text-anchor="end"');
+  }
   wrap(project.description, 72).slice(0, 3).forEach((line, lineIndex) => {
     body += txt(32, 112 + lineIndex * 19, line, 12, "text", 400);
   });
