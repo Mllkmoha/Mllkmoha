@@ -38,7 +38,7 @@ jobs:
         run: npm run render
       - name: Commit generated profile
         run: |
-          git add README.md package-lock.json profile/cards profile/avatar.png
+          git add README.md package-lock.json profile/cards profile/avatar.png profile/portrait.gif
           if git diff --cached --quiet; then
             echo "Profile cards are already up to date."
             exit 0
