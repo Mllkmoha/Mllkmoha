@@ -323,7 +323,7 @@ async function animatedPortrait(pixels) {
     .gif({ loop: 0, delay: 90, effort: 7, colours: 128, dither: 0.25, keepDuplicateFrames: true })
     .toFile(fileURLToPath(gifPath));
 
-  if (output.pages !== frameCount || output.width !== width || output.height !== height) {
+  if (output.pages !== frameCount || output.width !== width || output.pageHeight !== height) {
     throw new Error("Animated portrait GIF validation failed: " + JSON.stringify(output));
   }
   console.log("Generated animated portrait GIF: " + output.pages + " frames, " + output.size + " bytes.");
