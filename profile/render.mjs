@@ -24,18 +24,18 @@ const FONTS = {
 
 const THEMES = {
   light: {
-    card: "#FBF3EC", border: "#EAD3CC", text: "#1E0B0C", muted: "#7A5E5A", tile: "#F6E8E2",
-    sq: ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"], accent: "#E1141A",
-    hi: "#E1141A", sweep: "#FFFFFF",
-    face: ["#4A0407", "#7A090D", "#9A0B10", "#C21017", "#E1141A", "#F08A80", "#F7C6BF"],
-    langs: ["#9A0B10", "#E1141A", "#F08A80", "#F7C6BF", "#7A5E5A", "#DCC8C2"]
+    card: "#F4F8FF", border: "#D9E5F7", text: "#15243D", muted: "#647895", tile: "#EAF1FD",
+    sq: ["#EAF1FD", "#C9DBFA", "#93B7F5", "#4D86E8", "#2457B7"], accent: "#3978E5",
+    hi: "#245FCB", sweep: "#FFFFFF",
+    face: ["#102A57", "#173B78", "#2457A8", "#3475D0", "#4D86E8", "#82ADEF", "#BCD2F8"],
+    langs: ["#2457B7", "#3978E5", "#6C9CEB", "#93B7F5", "#647895", "#C2D4F0"]
   },
   dark: {
-    card: "#140A0B", border: "#2E1A1C", text: "#FBF3EC", muted: "#A98F8B", tile: "#1C0F10",
-    sq: ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"], accent: "#E1141A",
-    hi: "#FF5A5E", sweep: "#FFE3E3",
-    face: ["#3A0C0E", "#5A0D12", "#7A1015", "#9A1218", "#E1141A", "#FF5A5E", "#FFA3A3"],
-    langs: ["#FF5A5E", "#E1141A", "#9A1218", "#5A0D12", "#A98F8B", "#4A3533"]
+    card: "#091426", border: "#203653", text: "#EAF2FF", muted: "#91A7C5", tile: "#11243E",
+    sq: ["#11243E", "#173A69", "#2457A8", "#3978E5", "#82B6FF"], accent: "#4D8DFF",
+    hi: "#8FC0FF", sweep: "#E8F2FF",
+    face: ["#0C1F42", "#123366", "#19458D", "#2457B7", "#3978E5", "#6FA7F6", "#A8CBFF"],
+    langs: ["#82B6FF", "#4D8DFF", "#3978E5", "#2457A8", "#91A7C5", "#334D70"]
   }
 };
 
@@ -110,7 +110,7 @@ class Anim {
         name,
         "@keyframes " + name + "{0%," + a + "%{" + states[0] + "}" +
         b + "%," + c + "%{" + states[1] + "}" + d + "%,100%{" + states[0] + "}}" +
-        "." + name + "{animation:" + this.total + "s cubic-bezier(.2,.7,.3,1) infinite}"
+        "." + name + "{animation:" + name + " " + this.total + "s cubic-bezier(.2,.7,.3,1) infinite}"
       );
     }
     return type === "fade" ? name : name + " p";
@@ -295,7 +295,7 @@ async function header(theme, pixels) {
       "%{opacity:1}" + anim.pct(reveal + 0.2) + "%," +
       anim.pct(10.6 + column * 0.015) + "%{opacity:0}" +
       anim.pct(11.1 + column * 0.015) + "%,100%{opacity:1}}." +
-      flicker + "{animation:" + anim.total + "s infinite}"
+      flicker + "{animation:" + flicker + " " + anim.total + "s infinite}"
     );
     for (let row = 0; row < 9; row++) {
       const x = nx + column * pixel;
