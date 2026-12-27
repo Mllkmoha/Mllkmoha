@@ -32,7 +32,7 @@ const query =
   " }" +
   " search(query: $prQuery, type: ISSUE, first: 8) {" +
   "  issueCount nodes { ... on PullRequest { title number url state createdAt updatedAt mergedAt repository { nameWithOwner } } }" +
-  }" +
+  " }" +
   "}";
 
 const now = new Date();
