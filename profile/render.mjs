@@ -250,6 +250,85 @@ async function facePixels() {
   );
 }
 
+async function animatedPortrait(pixels) {
+  const width = 360;
+  const height = 164;
+  const frameCount = 24;
+  const frames = [];
+  const colors = THEMES.dark;
+  const faceStartX = 39;
+  const faceStartY = 30;
+  const pixelSize = 2.5;
+
+  for (let frame = 0; frame < frameCount; frame++) {
+    const phase = (Math.PI * 2 * frame) / frameCount;
+    const pulse = 0.5 + 0.5 * Math.sin(phase);
+    const scanY = faceStartY + 2 + (0.5 + 0.5 * Math.sin(phase - Math.PI / 2)) * 96;
+    let portrait = "";
+
+    pixels.forEach((level, index) => {
+      if (level < 0) return;
+      const x = faceStartX + (index % 40) * pixelSize;
+      const y = faceStartY + Math.floor(index / 40) * pixelSize;
+      portrait += '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) +
+        '" width="2.25" height="2.25" rx=".35" fill="' + colors.face[level] + '"/>';
+    });
+
+    const barWidth = 112 + Math.round(pulse * 34);
+    const statusOpacity = (0.32 + pulse * 0.68).toFixed(2);
+    const scan = '<rect x="33" y="' + scanY.toFixed(1) +
+      '" width="112" height="2" rx="1" fill="#8FC0FF" opacity=".7"/>' +
+      '<rect x="33" y="' + (scanY - 5).toFixed(1) +
+      '" width="112" height="12" fill="#4D8DFF" opacity=".08"/>';
+
+    const dots = Array.from({ length: 12 }, (_, index) => {
+      const x = 180 + index * 12;
+      const level = (index + frame) % 4;
+      return '<rect x="' + x + '" y="91" width="7" height="' +
+        (5 + level * 3) + '" rx="2" fill="' + colors.sq[Math.min(4, level + 1)] +
+        '" opacity="' + (0.42 + pulse * 0.58).toFixed(2) + '"/>';
+    }).join("");
+
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height +
+      '" viewBox="0 0 ' + width + ' ' + height + '">' +
+      '<rect width="360" height="164" rx="13" fill="#091426"/>' +
+      '<rect x=".75" y=".75" width="358.5" height="162.5" rx="12" fill="none" stroke="#203653"/>' +
+      '<path d="M12 23H348M12 142H348" stroke="#1B3150" stroke-width="1"/>' +
+      '<circle cx="18" cy="12" r="3" fill="#4D8DFF"/>' +
+      '<circle cx="29" cy="12" r="3" fill="#82B6FF" opacity=".65"/>' +
+      '<circle cx="40" cy="12" r="3" fill="#2457A8" opacity=".8"/>' +
+      '<text x="54" y="16" font-family="DejaVu Sans Mono,monospace" font-size="8" fill="#91A7C5">PROFILE / BUILD LOG</text>' +
+      '<rect x="27" y="22" width="124" height="124" rx="9" fill="#11243E" stroke="#294A78"/>' +
+      '<rect x="33" y="28" width="112" height="108" rx="4" fill="#0C1F42"/>' +
+      portrait + scan +
+      '<rect x="169" y="31" width="166" height="105" rx="8" fill="#0E1E35" stroke="#203653"/>' +
+      '<text x="183" y="51" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="700" fill="#EAF2FF">MOHAMED RAFIK</text>' +
+      '<text x="183" y="69" font-family="DejaVu Sans Mono,monospace" font-size="8" letter-spacing=".6" fill="#91A7C5">FULL-STACK DEVELOPER</text>' +
+      '<circle cx="188" cy="83" r="3" fill="#4D8DFF" opacity="' + statusOpacity + '"/>' +
+      '<text x="197" y="86" font-family="DejaVu Sans Mono,monospace" font-size="8" fill="#A8C5EE">BUILDING &amp; SHIPPING</text>' +
+      dots +
+      '<rect x="183" y="108" width="138" height="4" rx="2" fill="#203653"/>' +
+      '<rect x="183" y="108" width="' + barWidth + '" height="4" rx="2" fill="#4D8DFF"/>' +
+      '<text x="183" y="127" font-family="DejaVu Sans Mono,monospace" font-size="8" fill="#91A7C5">TYPESCRIPT / REACT / NEXT.JS</text>' +
+      '<text x="28" y="157" font-family="DejaVu Sans Mono,monospace" font-size="7" fill="#91A7C5">ALGERIA</text>' +
+      '<text x="332" y="157" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="7" fill="#4D8DFF">BUILD / SHIP / REPEAT</text>' +
+      '</svg>';
+
+    frames.push(await sharp(Buffer.from(svg)).png().toBuffer());
+  }
+
+  const gifPath = new URL("portrait.gif", DIR);
+  const output = await sharp(frames, { join: { animated: true } })
+    .gif({ loop: 0, delay: 90, effort: 7, colours: 128, dither: 0.25, keepDuplicateFrames: true })
+    .toFile(fileURLToPath(gifPath));
+
+  if (output.pages !== frameCount || output.width !== width || output.height !== height) {
+    throw new Error("Animated portrait GIF validation failed: " + JSON.stringify(output));
+  }
+  console.log("Generated animated portrait GIF: " + output.pages + " frames, " + output.size + " bytes.");
+}
+
 async function header(theme, pixels) {
   const anim = new Anim(12);
   const random = rng(config.username);
@@ -719,6 +798,7 @@ async function renderPair(name, title, draw, animated = true) {
 }
 
 const pixels = await facePixels();
+await animatedPortrait(pixels);
 await renderPair("header", config.fullName + ": " + config.role, async (theme) => {
   const output = await header(theme, pixels);
   return { width: 1280, height: 420, body: output.body, defs: output.defs, anim: output.anim };
@@ -760,6 +840,9 @@ const readme = [
   "",
   picture("header", config.fullName + ": " + config.role, "100%"),
   picture("about", "About me, as a git log", "100%"),
+  "",
+  '<img src="profile/portrait.gif" width="360" alt="Animated sapphire-blue pixel portrait of Mohamed">',
+  '<br><sub>BUILD / SHIP / REPEAT</sub>',
   "",
   picture("stack", "Technology stack", "100%"),
   picture("stats", "GitHub statistics", "49%") + " " + picture("languages", "Languages", "49%"),
