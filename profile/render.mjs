@@ -662,8 +662,8 @@ async function link(theme, item) {
   const anim = new Anim(10);
   let body = '<g class="' + anim.cls("pop", 0.2, 8.6) + '">' +
     icon(item.icon, theme, theme.card, 36, 28, 32) + "</g>";
-  body += txt(84, 50, item.label, 18, "text", 700, 'class="b ' + anim.cls("slide", 0.4, 8.7) + '"');
-  body += txt(84, 74, item.handle, 12, "muted", 400, 'class="m ' + anim.cls("slide", 0.5, 8.7) + '"');
+  body += '<text x="84" y="50" font-size="18" class="b ' + anim.cls("slide", 0.4, 8.7) + '">' + esc(item.label) + "</text>";
+  body += '<text x="84" y="74" font-size="12" class="m ' + anim.cls("slide", 0.5, 8.7) + '">' + esc(item.handle) + "</text>";
   for (let i = 0; i < 3; i++) {
     body += '<rect x="' + (334 + i * 14) +
       '" y="45" width="10" height="10" rx="2" fill="' +
@@ -692,11 +692,11 @@ async function footer(theme) {
   }
   for (let percent = 0; percent <= 10; percent++) {
     const start = 1.9 + (percent / 10) * length * 0.045;
-    body += txt(1100, 91, percent * 10 + "%", 14, "muted", 400,
-      'class="m ' + anim.cls("fade", start, percent === 10 ? 8.6 : start + 0.2) + '"');
+    body += '<text x="1100" y="91" font-size="14" class="m ' +
+      anim.cls("fade", start, percent === 10 ? 8.6 : start + 0.2) + '">' + (percent * 10) + "%</text>";
   }
-  body += txt(40, 136, "Everything up-to-date", 16, "accent", 700,
-    'class="b a ' + anim.cls("rise", 4.4, 8.6) + '"');
+  body += '<text x="40" y="136" font-size="16" class="b a ' +
+    anim.cls("rise", 4.4, 8.6) + '">Everything up-to-date</text>';
   return { width: 1280, height: 172, body, anim, label: "git push origin main: Everything up-to-date" };
 }
 
