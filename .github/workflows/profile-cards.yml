@@ -24,8 +24,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install generator dependencies
@@ -38,7 +38,7 @@ jobs:
         run: npm run render
       - name: Commit generated profile
         run: |
-          git add README.md profile/cards profile/avatar.png
+          git add README.md package-lock.json profile/cards profile/avatar.png
           if git diff --cached --quiet; then
             echo "Profile cards are already up to date."
             exit 0
