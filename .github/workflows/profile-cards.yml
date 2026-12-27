@@ -33,7 +33,7 @@ jobs:
       - name: Fetch live GitHub data and avatar
         run: npm run fetch
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Generate profile cards and README
         run: npm run render
       - name: Commit generated profile
