@@ -14,7 +14,7 @@ const themes = {
 const e = v => String(v ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const n = v => Number(v ?? 0).toLocaleString('en-US');
 const short = v => String(v).length > 28 ? `${String(v).slice(0,25)}…` : String(v);
-const tx = (x,y,s,size=14,fill='text',weight=400,extra='') => `<rext x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" ${extra}>${e(s)}</text>`;
+const tx = (x,y,s,size=14,fill='text',weight=400,extra='') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" ${extra}>${e(s)}</text>`;
 const box = (x,y,w,h,r,fill,stroke='none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
 function heading(t,label,cmd='') { return `${box(34,24,9,9,3,t.accent)}${tx(53,34,label,14,'muted',700)}${tx(65+label.length*9,34,cmd,12,'muted')}`; }
 async function card(name,title,w,h,draw,animate=false) {
