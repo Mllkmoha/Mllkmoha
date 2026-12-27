@@ -114,6 +114,33 @@ await sharp(avatarBuffer)
   .png()
   .toFile(avatarPath);
 
+const projectDetailsEntries = await Promise.all(config.projects.map(async (project) => {
+  const [owner, name] = project.repo.split("/");
+  const url = "https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(name);
+  const response = await fetch(url, {
+    headers: {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "mllkmoha-profile-cards"
+    }
+  });
+  if (!response.ok) {
+    console.warn("Skipping repository metadata for " + project.repo + ": HTTP " + response.status);
+    return [project.repo, null];
+  }
+  const repo = await response.json();
+  return [project.repo, {
+    stars: repo.stargazers_count,
+    forks: repo.forks_count,
+    openIssues: repo.open_issues_count,
+    updatedAt: repo.updated_at,
+    pushedAt: repo.pushed_at,
+    language: repo.language
+  }];
+}));
+const projectDetails = Object.fromEntries(projectDetailsEntries.filter(([, value]) => value !== null));
+
 const data = {
   fetchedAt: new Date().toISOString(),
   createdAt: user.createdAt,
@@ -131,6 +158,7 @@ const data = {
   languageRepositoryCount: repos.size,
   recentPullRequests,
   totalPullRequests: body.data.search?.issueCount ?? user.pullRequests.totalCount,
+  projectDetails,
   calendar: {
     total: contributions.contributionCalendar.totalContributions,
     days: contributions.contributionCalendar.weeks.flatMap((week) =>

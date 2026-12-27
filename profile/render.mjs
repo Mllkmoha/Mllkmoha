@@ -767,9 +767,9 @@ async function project(theme, project, index) {
 
   const metricsY = 194;
   const metricParts = [
-    ["★", fmt(live.stars ?? 0) + " stars"],
-    ["⑂", fmt(live.forks ?? 0) + " forks"],
-    ["●", project.language]
+    ["★", live.stars == null ? "stars unavailable" : fmt(live.stars) + " stars"],
+    ["⑂", live.forks == null ? "forks unavailable" : fmt(live.forks) + (live.forks === 1 ? " fork" : " forks")],
+    ["●", live.language ?? project.language]
   ];
   let x = 32;
   metricParts.forEach(([symbol, label], metricIndex) => {
