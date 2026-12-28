@@ -782,11 +782,11 @@ async function project(theme, project, index) {
     body += txt(386, 68, "PUSH  " + pushed, 9, "muted", 400, 'text-anchor="end"');
   }
 
-  wrap(project.description, 45).slice(0, 2).forEach((line, lineIndex) => {
-    body += txt(24, 103 + lineIndex * 22, line, 14, "text", 400);
+  wrap(project.description, 45).slice(0, 3).forEach((line, lineIndex) => {
+    body += txt(24, 98 + lineIndex * 18, line, 13, "text", 400);
   });
 
-  const metricY = 151;
+  const metricY = 158;
   const metricParts = [
     ["★", live.stars == null ? "stars n/a" : fmt(live.stars) + " stars"],
     ["⑂", live.forks == null ? "forks n/a" : fmt(live.forks) + " forks"],
@@ -806,8 +806,8 @@ async function project(theme, project, index) {
     const width = tag.length * 6.2 + 17;
     if (tagX + width > 390) return;
     body += '<g class="' + anim.cls("pop", 1.5 + tagIndex * 0.12, 10.6) + '">' +
-      rect(tagX, 174, width, 22, 5, theme.tile, theme.border) +
-      txt(tagX + width / 2, 189, tag, 10, "muted", 400, 'text-anchor="middle"') +
+      rect(tagX, 176, width, 22, 5, theme.tile, theme.border) +
+      txt(tagX + width / 2, 191, tag, 10, "muted", 400, 'text-anchor="middle"') +
       "</g>";
     tagX += width + 7;
   });
@@ -846,7 +846,7 @@ async function footer(theme) {
   const segments = 32;
   const startX = 42;
   const gap = 4;
-  const segmentWidth = 26;
+  const segmentWidth = 24;
   for (let index = 0; index < segments; index++) {
     const x = startX + index * (segmentWidth + gap);
     body += rect(x, 70, segmentWidth, 9, 3, theme.sq[0]);
