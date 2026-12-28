@@ -439,34 +439,36 @@ async function header(theme, pixels) {
 async function about(theme) {
   const anim = new Anim(12);
   const items = config.about;
-  const rowHeight = 36;
+  const rowHeight = 34;
   const firstY = 82;
-  const height = firstY + (items.length - 1) * rowHeight + 40;
-  let body = heading(theme, 32, 44, "about", "git log --graph --oneline");
+  const height = firstY + (items.length - 1) * rowHeight + 42;
+  let body = heading(theme, 24, 39, "about", "git log --graph --oneline");
+
   anim.raw(
     "drawLine",
     "@keyframes drawLine{0%,3%{stroke-dashoffset:1}28%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}.drawLine{animation:drawLine 12s ease-in-out infinite}"
   );
-  body += '<path d="M48 ' + firstY + " V" + (firstY + (items.length - 1) * rowHeight) +
+  body += '<path d="M39 ' + firstY + " V" + (firstY + (items.length - 1) * rowHeight) +
     '" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" stroke="' +
-    theme.accent + '" stroke-width="2.5" class="drawLine"/>';
+    theme.accent + '" stroke-width="2" class="drawLine"/>';
+
   items.forEach((item, index) => {
     const y = firstY + index * rowHeight;
     const start = 0.3 + index * 0.42;
     const end = 10.5 + index * 0.05;
-    body += '<rect x="42" y="' + (y - 6) + '" width="12" height="12" rx="3" ' +
+    const tag = String(item.tag ?? "LOG").toUpperCase();
+    body += '<rect x="33" y="' + (y - 6) + '" width="12" height="12" rx="3" ' +
       (index === 0
         ? 'fill="' + theme.card + '" stroke="' + theme.accent + '" stroke-width="2.5"'
         : 'fill="' + theme.accent + '"') +
       ' class="' + anim.cls("pop", start, end) + '"/>';
-    const tag = String(item.tag ?? "LOG").toUpperCase();
     body += '<g class="' + anim.cls("slide", start + 0.1, end) + '">' +
-      '<text x="72" y="' + (y + 5) + '" font-size="11" class="a b">' + esc(tag) + "</text>" +
-      '<text x="176" y="' + (y + 5) + '" font-size="13">' + esc(item.message) + "</text>" +
-      '<text x="1248" y="' + (y + 5) +
-      '" font-size="11" text-anchor="end" class="m">' + esc(item.date) + "</text></g>";
+      '<text x="59" y="' + (y + 4) + '" font-size="12" class="a b">' + esc(tag) + "</text>" +
+      '<text x="151" y="' + (y + 4) + '" font-size="15">' + esc(item.message) + "</text>" +
+      '<text x="956" y="' + (y + 4) +
+      '" font-size="12" text-anchor="end" class="m">' + esc(item.date) + "</text></g>";
   });
-  return { width: 1280, height, body, anim };
+  return { width: 980, height, body, anim };
 }
 
 async function stack(theme) {
@@ -704,37 +706,46 @@ async function openSource(theme) {
   const openCount = items.filter((item) => item.state === "OPEN").length;
   const mergedCount = items.filter((item) => Boolean(item.mergedAt)).length;
   const closedCount = items.filter((item) => item.state === "CLOSED" && !item.mergedAt).length;
-  let body = heading(theme, 32, 44, "open source", "gh pr list --author " + config.username);
-  body += txt(1248, 44, fmt(data.totalPullRequests ?? data.stats.pullRequests) + " total pull requests", 12, "muted", 400, 'text-anchor="end"');
-  body += rect(28, 58, 1224, 38, 8, theme.tile, theme.border);
-  body += txt(48, 82, "RECENT ACTIVITY", 10, "muted", 700, 'letter-spacing=".9"');
-  body += txt(268, 82, openCount + " open", 11, "accent", 700);
-  body += txt(392, 82, mergedCount + " merged", 11, "text", 700);
-  body += txt(548, 82, closedCount + " closed", 11, "muted", 700);
+  let body = heading(theme, 24, 38, "open source", "gh pr list --author " + config.username);
+  body += txt(956, 38, fmt(data.totalPullRequests ?? data.stats.pullRequests) + " total pull requests", 12, "muted", 400, 'text-anchor="end"');
+
+  body += rect(20, 51, 940, 38, 8, theme.tile, theme.border);
+  body += txt(38, 75, "RECENT ACTIVITY", 11, "muted", 700, 'letter-spacing=".8"');
+  body += txt(255, 75, openCount + " open", 12, "accent", 700);
+  body += txt(358, 75, mergedCount + " merged", 12, "text", 700);
+  body += txt(500, 75, closedCount + " closed", 12, "muted", 700);
 
   if (items.length === 0) {
-    body += txt(48, 142, "No public pull requests were returned by GitHub search.", 14, "muted");
+    body += txt(38, 128, "No public pull requests were returned by GitHub search.", 14, "muted");
   } else {
     items.forEach((item, index) => {
-      const y = 130 + index * 38;
+      const y = 119 + index * 36;
       const status = item.mergedAt ? "MERGED" : item.state === "OPEN" ? "OPEN" : "CLOSED";
       const date = item.updatedAt
         ? new Date(item.updatedAt).toLocaleDateString("en", { month: "short", year: "numeric" }).toUpperCase()
         : "";
       const fullTitle = "#" + item.number + "  " + item.title;
-      const firstLine = wrap(fullTitle, 96)[0];
-      const title = firstLine.length < fullTitle.length ? firstLine.slice(0, 95) + "…" : firstLine;
-      const repo = item.repository.length > 34 ? item.repository.slice(0, 31) + "..." : item.repository;
+      const firstLine = wrap(fullTitle, 72)[0];
+      const title = firstLine.length < fullTitle.length ? firstLine.slice(0, 69) + "…" : firstLine;
+      const repo = item.repository.length > 30 ? item.repository.slice(0, 27) + "..." : item.repository;
       body += '<g class="' + anim.cls("slide", 0.35 + index * 0.32, 10.8) + '">';
-      body += '<circle cx="44" cy="' + (y - 4) + '" r="3.5" fill="' + (status === "MERGED" ? theme.hi : theme.accent) + '"/>';
-      body += txt(60, y, title, 12, "text", 400);
-      body += txt(890, y, repo, 11, "muted", 400);
-      body += txt(1155, y, status, 10, status === "MERGED" ? "accent" : "text", 700);
-      body += txt(1244, y, date, 10, "muted", 400, 'text-anchor="end"');
+      body += '<circle cx="36" cy="' + (y - 4) + '" r="3.5" fill="' + (status === "MERGED" ? theme.hi : theme.accent) + '"/>';
+      body += txt(50, y, title, 13, "text", 400);
+      body += txt(650, y, repo, 11, "muted", 400);
+      body += rect(817, y - 14, 74, 21, 6, theme.tile, theme.border);
+      body += txt(854, y, status, 10, status === "MERGED" ? "accent" : "text", 700, 'text-anchor="middle"');
+      body += txt(952, y, date, 10, "muted", 400, 'text-anchor="end"');
       body += "</g>";
     });
   }
-  return { width: 1280, height: 130 + Math.max(1, items.length) * 38, body, anim, label: "Recent open-source pull requests by " + config.username };
+
+  return {
+    width: 980,
+    height: 105 + Math.max(1, items.length) * 36,
+    body,
+    anim,
+    label: "Recent open-source pull requests by " + config.username
+  };
 }
 
 async function projectsHeading(theme) {
@@ -754,50 +765,60 @@ async function project(theme, project, index) {
   const random = rng(project.repo);
   const live = data.projectDetails?.[project.repo] ?? {};
   let body = "";
+
   for (let i = 0; i < 7; i++) {
-    const x = 630 - 32 - (7 - i) * 15;
+    const x = 300 + i * 15;
     const color = theme.sq[1 + Math.floor(random() * 4)];
-    body += '<rect x="' + x + '" y="28" width="11" height="11" rx="2.5" fill="' +
+    body += '<rect x="' + x + '" y="22" width="10" height="10" rx="2.5" fill="' +
       color + '" class="' + anim.cls("pop", 0.2 + i * 0.08, 10.5) + '"/>';
   }
+
   body += '<g class="' + anim.cls("rise", 0.4, 10.6) + '">' +
-    txt(32, 54, project.name, 22, "text", 700) +
-    txt(32, 78, project.repo, 12, "muted") + "</g>";
+    txt(24, 45, project.name, 21, "text", 700) +
+    txt(24, 68, project.repo, 11, "muted") + "</g>";
+
   if (live.pushedAt) {
     const pushed = new Date(live.pushedAt).toLocaleDateString("en", { month: "short", year: "numeric" }).toUpperCase();
-    body += txt(598, 78, "LAST PUSH  " + pushed, 9, "muted", 400, 'text-anchor="end"');
+    body += txt(386, 68, "PUSH  " + pushed, 9, "muted", 400, 'text-anchor="end"');
   }
-  wrap(project.description, 72).slice(0, 3).forEach((line, lineIndex) => {
-    body += txt(32, 112 + lineIndex * 19, line, 12, "text", 400);
+
+  wrap(project.description, 45).slice(0, 2).forEach((line, lineIndex) => {
+    body += txt(24, 103 + lineIndex * 22, line, 14, "text", 400);
   });
 
-  const metricsY = 194;
+  const metricY = 151;
   const metricParts = [
-    ["★", live.stars == null ? "stars unavailable" : fmt(live.stars) + " stars"],
-    ["⑂", live.forks == null ? "forks unavailable" : fmt(live.forks) + (live.forks === 1 ? " fork" : " forks")],
+    ["★", live.stars == null ? "stars n/a" : fmt(live.stars) + " stars"],
+    ["⑂", live.forks == null ? "forks n/a" : fmt(live.forks) + " forks"],
     ["●", live.language ?? project.language]
   ];
-  let x = 32;
+  let metricX = 24;
   metricParts.forEach(([symbol, label], metricIndex) => {
     body += '<g class="' + anim.cls("fade", 1.2 + metricIndex * 0.15, 10.6) + '">' +
-      txt(x, metricsY, symbol, 12, "accent", 700) +
-      txt(x + 18, metricsY, label, 11, "muted", 400) +
+      txt(metricX, metricY, symbol, 12, "accent", 700) +
+      txt(metricX + 16, metricY, label, 11, "muted", 400) +
       "</g>";
-    x += 18 + label.length * 7.1 + 28;
+    metricX += 16 + label.length * 6.7 + 21;
   });
 
+  let tagX = 24;
   project.tags.forEach((tag, tagIndex) => {
-    const width = tag.length * 7.2 + 18;
+    const width = tag.length * 6.2 + 17;
+    if (tagX + width > 390) return;
     body += '<g class="' + anim.cls("pop", 1.5 + tagIndex * 0.12, 10.6) + '">' +
-      rect(x, metricsY - 16, width, 22, 5, theme.tile, theme.border) +
-      txt(x + width / 2, metricsY - 1, tag, 10, "muted", 400, 'text-anchor="middle"') +
+      rect(tagX, 174, width, 22, 5, theme.tile, theme.border) +
+      txt(tagX + width / 2, 189, tag, 10, "muted", 400, 'text-anchor="middle"') +
       "</g>";
-    x += width + 7;
+    tagX += width + 7;
   });
-  if (x > 600) {
-    // Keep the project metadata compact if a repository has many technology tags.
-  }
-  return { width: 630, height: 224, body, anim, label: project.name + ": " + project.description };
+
+  return {
+    width: 410,
+    height: 210,
+    body,
+    anim,
+    label: project.name + ": " + project.description
+  };
 }
 
 async function link(theme, item) {
@@ -817,29 +838,25 @@ async function link(theme, item) {
 async function footer(theme) {
   const anim = new Anim(10);
   const command = "git push origin main";
-  const length = 48;
-  let body = '<text x="40" y="52" font-size="16" class="b a">$</text>';
-  [...command].forEach((character, index) => {
-    if (character !== " ") {
-      body += '<text x="' + (58 + index * 9.6) + '" y="52" font-size="16" class="' +
-        anim.cls("fade", 0.3 + index * 0.06, 8.6) + '">' + esc(character) + "</text>";
-    }
-  });
-  for (let index = 0; index < length; index++) {
-    const x = 40 + index * 22;
-    body += rect(x, 76, 18, 18, 4, theme.sq[0]);
-    body += '<rect x="' + x + '" y="76" width="18" height="18" rx="4" fill="' +
-      theme.sq[index < length / 2 ? 3 : 4] + '" class="' +
-      anim.cls("pop", 1.9 + index * 0.045, 8.6) + '"/>';
+  let body = rect(22, 18, 936, 94, 12, theme.tile, theme.border);
+  body += '<text x="42" y="52" font-size="20" class="b a">$</text>';
+  body += '<text x="66" y="52" font-size="19" class="b">' + esc(command) + "</text>";
+  body += txt(934, 52, "100%", 15, "accent", 700, 'text-anchor="end"');
+
+  const segments = 32;
+  const startX = 42;
+  const gap = 4;
+  const segmentWidth = 26;
+  for (let index = 0; index < segments; index++) {
+    const x = startX + index * (segmentWidth + gap);
+    body += rect(x, 70, segmentWidth, 9, 3, theme.sq[0]);
+    body += '<rect x="' + x + '" y="70" width="' + segmentWidth + '" height="9" rx="3" fill="' +
+      theme.sq[index < segments / 2 ? 3 : 4] + '" class="' +
+      anim.cls("pop", 0.5 + index * 0.045, 8.6) + '"/>';
   }
-  for (let percent = 0; percent <= 10; percent++) {
-    const start = 1.9 + (percent / 10) * length * 0.045;
-    body += '<text x="1100" y="91" font-size="14" class="m ' +
-      anim.cls("fade", start, percent === 10 ? 8.6 : start + 0.2) + '">' + (percent * 10) + "%</text>";
-  }
-  body += '<text x="40" y="136" font-size="16" class="b a ' +
-    anim.cls("rise", 4.4, 8.6) + '">Everything up-to-date</text>';
-  return { width: 1280, height: 172, body, anim, label: "git push origin main: Everything up-to-date" };
+  body += txt(42, 99, "Everything up-to-date", 12, "muted", 400);
+  body += txt(934, 99, "Mllkmoha  /  GitHub", 11, "muted", 400, 'text-anchor="end"');
+  return { width: 980, height: 130, body, anim, label: "git push origin main: Everything up-to-date" };
 }
 
 async function renderPair(name, title, draw, animated = true) {
@@ -909,7 +926,8 @@ const readme = [
   '<br><sub>BUILD / SHIP / REPEAT</sub>',
   "",
   picture("stack", "Technology stack", "100%"),
-  picture("stats", "GitHub statistics", "49%") + " " + picture("languages", "Languages", "49%"),
+  picture("stats", "GitHub statistics", "100%"),
+  picture("languages", "Languages", "100%"),
   picture("streak", "Contribution activity", "100%"),
   picture("opensource", "Recent open-source pull requests", "100%"),
   picture("projects", "Selected projects", "100%"),
@@ -920,8 +938,8 @@ const readme = [
   "",
   ...rows(config.links.map((linkConfig, index) =>
     linked(linkConfig.url, picture("link-" + (index + 1),
-      linkConfig.label + ": " + linkConfig.handle, "32%"))
-  ), 3).map((row) => row.join(" ")),
+      linkConfig.label + ": " + linkConfig.handle, "49%"))
+  ), 2).map((row) => row.join(" ")),
   "",
   picture("footer", "git push origin main: Everything up-to-date", "100%"),
   "",
