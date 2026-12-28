@@ -439,7 +439,7 @@ async function header(theme, pixels) {
 async function about(theme) {
   const anim = new Anim(12);
   const items = config.about;
-  const rowHeight = 34;
+  const rowHeight = 32;
   const firstY = 82;
   const height = firstY + (items.length - 1) * rowHeight + 42;
   let body = heading(theme, 24, 39, "about", "git log --graph --oneline");
@@ -719,7 +719,7 @@ async function openSource(theme) {
     body += txt(38, 128, "No public pull requests were returned by GitHub search.", 14, "muted");
   } else {
     items.forEach((item, index) => {
-      const y = 119 + index * 36;
+      const y = 117 + index * 34;
       const status = item.mergedAt ? "MERGED" : item.state === "OPEN" ? "OPEN" : "CLOSED";
       const date = item.updatedAt
         ? new Date(item.updatedAt).toLocaleDateString("en", { month: "short", year: "numeric" }).toUpperCase()
@@ -741,7 +741,7 @@ async function openSource(theme) {
 
   return {
     width: 980,
-    height: 105 + Math.max(1, items.length) * 36,
+    height: 103 + Math.max(1, items.length) * 34,
     body,
     anim,
     label: "Recent open-source pull requests by " + config.username
@@ -814,7 +814,7 @@ async function project(theme, project, index) {
 
   return {
     width: 410,
-    height: 210,
+    height: 204,
     body,
     anim,
     label: project.name + ": " + project.description
@@ -926,8 +926,7 @@ const readme = [
   '<br><sub>BUILD / SHIP / REPEAT</sub>',
   "",
   picture("stack", "Technology stack", "100%"),
-  picture("stats", "GitHub statistics", "100%"),
-  picture("languages", "Languages", "100%"),
+  picture("stats", "GitHub statistics", "49%") + " " + picture("languages", "Languages", "49%"),
   picture("streak", "Contribution activity", "100%"),
   picture("opensource", "Recent open-source pull requests", "100%"),
   picture("projects", "Selected projects", "100%"),
