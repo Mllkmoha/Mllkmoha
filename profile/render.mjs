@@ -813,7 +813,7 @@ async function project(theme, project, index) {
   });
 
   return {
-    width: 410,
+    width: 630,
     height: 204,
     body,
     anim,
